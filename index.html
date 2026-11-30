@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9-Sinf Fizika | Barcha Mavzular va Testlar</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .controls {
+            margin: -22px auto 2rem;
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        #searchInput {
+            flex: 1;
+            min-width: 220px;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        #searchInput:focus {
+            border-color: var(--primary);
+        }
+
+        .filter-btns {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .quarter-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .quarter-title {
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            text-decoration: none;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+            border-color: var(--primary);
+        }
+
+        .card-title {
+            font-weight: 500;
+            font-size: 0.95rem;
+            word-break: break-word;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: #eff6ff;
+            color: var(--primary);
+            font-weight: 600;
+            margin-left: 10px;
+            white-space: nowrap;
+        }
+
+        .badge.test {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .badge.lab {
+            background: #f0fdf4;
+            color: #16a34a;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>9-Sinf Fizika Elektron Qo‘llanmasi</h1>
+    <p>Mavzular, masalalar yechimi, laboratoriya ishlari va nazorat testlari</p>
+</header>
+
+<div class="container">
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Mavzu yoki test nomini qidiring...">
+        <div class="filter-btns">
+            <button class="filter-btn active" onclick="filterQuarter('all', this)">Barchasi</button>
+            <button class="filter-btn" onclick="filterQuarter('q1', this)">I-chorak</button>
+            <button class="filter-btn" onclick="filterQuarter('q2', this)">II-chorak</button>
+            <button class="filter-btn" onclick="filterQuarter('q3', this)">III-chorak</button>
+            <button class="filter-btn" onclick="filterQuarter('q4', this)">IV-chorak</button>
+        </div>
+    </div>
+
+    <!-- I-CHORAK -->
+    <section class="quarter-section" data-quarter="q1">
+        <h2 class="quarter-title">I-chorak</h2>
+        <div class="grid">
+            <a href="1-chorak kirish testi.html" class="card"><span class="card-title">1-chorak kirish testi</span><span class="badge test">Test</span></a>
+            <a href="1.bob.nazorat.html" class="card"><span class="card-title">1-bob nazorat ishi</span><span class="badge test">Nazorat</span></a>
+            <a href="13.html" class="card"><span class="card-title">13-mavzu</span><span class="badge">Mavzu</span></a>
+            <a href="7-MAVZU.index.html" class="card"><span class="card-title">7-mavzu</span><span class="badge">Mavzu</span></a>
+            <!-- DIQQAT: Quyidagi 4 ta fayl nomini GitHub'dagi to'liq nomi bilan almashtiring -->
+            <a href="Fizika 9-sinf_ Molekulaning mass....html" class="card"><span class="card-title">Molekulaning massasi</span><span class="badge">Mavzu</span></a>
+            <a href="Ideal gaz - 9-sinf fizika.html" class="card"><span class="card-title">Ideal gaz</span><span class="badge">Mavzu</span></a>
+            <a href="Modda miqdori - 9-sinf fizika (int....html" class="card"><span class="card-title">Modda miqdori</span><span class="badge">Mavzu</span></a>
+            <a href="Molekular-kinetik nazariya (9-sinf....html" class="card"><span class="card-title">Molekular-kinetik nazariya</span><span class="badge">Mavzu</span></a>
+            <a href="gaz-qonunlari-masalalar.html" class="card"><span class="card-title">Gaz qonunlari (Masalalar)</span><span class="badge">Masala</span></a>
+            <a href="ideal-gaz-masalalar.html" class="card"><span class="card-title">Ideal gaz (Masalalar)</span><span class="badge">Masala</span></a>
+            <a href="izobarik-jarayon.html" class="card"><span class="card-title">Izobarik jarayon</span><span class="badge">Mavzu</span></a>
+            <a href="izotermik_jarayon.html" class="card"><span class="card-title">Izotermik jarayon</span><span class="badge">Mavzu</span></a>
+            <a href="izoxorik_jarayon.html" class="card"><span class="card-title">Izoxorik jarayon</span><span class="badge">Mavzu</span></a>
+            <a href="masalalar_mkt (1).html" class="card"><span class="card-title">MKT masalalar (1)</span><span class="badge">Masala</span></a>
+            <a href="masalalar_mkt.html" class="card"><span class="card-title">MKT masalalar</span><span class="badge">Masala</span></a>
+            <a href="temperatura.html" class="card"><span class="card-title">Temperatura</span><span class="badge">Mavzu</span></a>
+        </div>
+    </section>
+
+    <!-- II-CHORAK -->
+    <section class="quarter-section" data-quarter="q2">
+        <h2 class="quarter-title">II-chorak</h2>
+        <div class="grid">
+            <a href="2-chorak kirish testi.html" class="card"><span class="card-title">2-chorak kirish testi</span><span class="badge test">Test</span></a>
+            <a href="2_bob_nazorat_imtihoni.html" class="card"><span class="card-title">2-bob nazorat imtihoni</span><span class="badge test">Nazorat</span></a>
+            <a href="15.html" class="card"><span class="card-title">15-mavzu</span><span class="badge">Mavzu</span></a>
+            <a href="17.html" class="card"><span class="card-title">17-mavzu</span><span class="badge">Mavzu</span></a>
+            <a href="21.html" class="card"><span class="card-title">21-mavzu</span><span class="badge">Mavzu</span></a>
+            <a href="22.html" class="card"><span class="card-title">22-mavzu</span><span class="badge">Mavzu</span></a>
+            <a href="23.html" class="card"><span class="card-title">23-mavzu</span><span class="badge">Mavzu</span></a>
+            <!-- DIQQAT: To'liq fayl nomini tekshiring -->
+            <a href="24_§_Issiqlik_jarayonlarining_qay....html" class="card"><span class="card-title">24-§. Issiqlik jarayonlarining qaytmasligi</span><span class="badge">Mavzu</span></a>
+            <a href="25_mavzu_laboratoriya_ishi.html" class="card"><span class="card-title">25-mavzu. Laboratoriya ishi</span><span class="badge lab">Lab</span></a>
+            <a href="Termodinamik ish.html" class="card"><span class="card-title">Termodinamik ish</span><span class="badge">Mavzu</span></a>
+            <a href="fizika_9_sinf_18_masalalar.html" class="card"><span class="card-title">18-mavzu masalalar</span><span class="badge">Masala</span></a>
+            <a href="issiqlik_muvozanati.html" class="card"><span class="card-title">Issiqlik muvozanati</span><span class="badge">Mavzu</span></a>
+            <!-- DIQQAT: To'liq fayl nomini tekshiring -->
+            <a href="laboratoriya_solishtirma_issiqlik_....html" class="card"><span class="card-title">Laboratoriya: Solishtirma issiqlik sig‘imi</span><span class="badge lab">Lab</span></a>
+        </div>
+    </section>
+
+    <!-- III-CHORAK -->
+    <section class="quarter-section" data-quarter="q3">
+        <h2 class="quarter-title">III-chorak</h2>
+        <div class="grid">
+            <a href="3-chorak kirish testi.html" class="card"><span class="card-title">3-chorak kirish testi</span><span class="badge test">Test</span></a>
+            <a href="3_bob_nazorat_imtihoni (1).html" class="card"><span class="card-title">3-bob nazorat imtihoni</span><span class="badge test">Nazorat</span></a>
+            <!-- DIQQAT: Quyidagi 3 ta fayl nomini to'liq yozing -->
+            <a href="9-sinf_fizika_III-bob_masalalar_ye....html" class="card"><span class="card-title">III-bob masalalar yechimi</span><span class="badge">Masala</span></a>
+            <a href="9-sinf_fizika_III_bob_masalalar-2....html" class="card"><span class="card-title">III-bob masalalar (2-qism)</span><span class="badge">Masala</span></a>
+            <a href="9-sinf_fizika_issiqlik_mashinalari_....html" class="card"><span class="card-title">Issiqlik mashinalari</span><span class="badge">Mavzu</span></a>
+            <a href="ichki-yonuv-dvigatellari (1).html" class="card"><span class="card-title">Ichki yonuv dvigatellari</span><span class="badge">Mavzu</span></a>
+            <a href="issiqlik dvigatellari-FIK (1).html" class="card"><span class="card-title">Issiqlik dvigatellari FIK</span><span class="badge">Mavzu</span></a>
+        </div>
+    </section>
+
+    <!-- IV-CHORAK -->
+    <section class="quarter-section" data-quarter="q4">
+        <h2 class="quarter-title">IV-chorak</h2>
+        <div class="grid">
+            <a href="4-chorak kirish testi.html" class="card"><span class="card-title">4-chorak kirish testi</span><span class="badge test">Test</span></a>
+            <a href="4.nazorat.html" class="card"><span class="card-title">4-nazorat ishi</span><span class="badge test">Nazorat</span></a>
+            <a href="34_lab_sirt_taranglik.html" class="card"><span class="card-title">34-lab. Sirt taranglik</span><span class="badge lab">Lab</span></a>
+            <a href="37.html" class="card"><span class="card-title">37-mavzu</span><span class="badge">Mavzu</span></a>
+            <a href="Namlik masalalari.html" class="card"><span class="card-title">Namlik masalalari</span><span class="badge">Masala</span></a>
+            <!-- DIQQAT: To'liq fayl nomini tekshiring -->
+            <a href="Nisbiy namlik laboratoriyasi (2).ht....html" class="card"><span class="card-title">Nisbiy namlik laboratoriyasi</span><span class="badge lab">Lab</span></a>
+            <a href="atmosfera.html" class="card"><span class="card-title">Atmosfera</span><span class="badge">Mavzu</span></a>
+            <a href="buglanish_kondensatsiya.html" class="card"><span class="card-title">Bug‘lanish va kondensatsiya</span><span class="badge">Mavzu</span></a>
+            <a href="erish-va-qotish.html" class="card"><span class="card-title">Erish va qotish</span><span class="badge">Mavzu</span></a>
+            <a href="erish_issiqligi.html" class="card"><span class="card-title">Erish issiqligi</span><span class="badge">Mavzu</span></a>
+            <a href="hollash-kapillyar.html" class="card"><span class="card-title">Ho‘llash va kapillyarlik</span><span class="badge">Mavzu</span></a>
+            <a href="kristal-amorf-beruniy.html" class="card"><span class="card-title">Kristall va amorf jismlar</span><span class="badge">Mavzu</span></a>
+            <!-- DIQQAT: To'liq fayl nomini tekshiring -->
+            <a href="qattiq-jismlar-mexanik-xossalari....html" class="card"><span class="card-title">Qattiq jismlarning mexanik xossalari</span><span class="badge">Mavzu</span></a>
+            <a href="suyuqlik-xossalari (1).html" class="card"><span class="card-title">Suyuqlik xossalari</span><span class="badge">Mavzu</span></a>
+        </div>
+    </section>
+</div>
+
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const sections = document.querySelectorAll('.quarter-section');
+    let currentQuarter = 'all';
+
+    function filterQuarter(quarter, btn) {
+        currentQuarter = quarter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilters();
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+
+    function applyFilters() {
+        const query = searchInput.value.toLowerCase().trim();
+
+        sections.forEach(section => {
+            const matchesQuarter = (currentQuarter === 'all' || section.dataset.quarter === currentQuarter);
+            if (!matchesQuarter) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            let visibleCards = 0;
+            const cards = section.querySelectorAll('.card');
+            cards.forEach(card => {
+                const title = card.textContent.toLowerCase();
+                if (title.includes(query)) {
+                    card.classList.remove('hidden');
+                    visibleCards++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            if (visibleCards === 0) {
+                section.classList.add('hidden');
+            } else {
+                section.classList.remove('hidden');
+            }
+        });
+    }
+</script>
+
+</body>
+      </html>
+      
